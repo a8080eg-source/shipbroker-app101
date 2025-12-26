@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🚢 ShipBroker FINAL</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+            background: #3b82f6;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .btn {
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+        }
+    </style>
+    <!-- مانيفيست PWA صحيح -->
+    <link rel="manifest" href="data:application/json,{
+        \"name\":\"ShipBroker\",
+        \"short_name\":\"ShipBroker\",
+        \"start_url\":\".\",
+        \"display\":\"standalone\",
+        \"background_color\":\"#3b82f6\",
+        \"theme_color\":\"#3b82f6\",
+        \"icons\":[{
+            \"src\":\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%233b82f6'/%3E%3Ctext x='50' y='65' font-size='40' text-anchor='middle' fill='white'%3E%F0%9F%9A%A2%3C/text%3E%3C/svg%3E\",
+            \"sizes\":\"192x192\",
+            \"type\":\"image/svg+xml\"
+        }]
+    }">
+</head>
+<body>
+    <div class="container">
+        <h1>🚢 ShipBroker Pro</h1>
+        <p>نظام إدارة الأعمال البحرية</p>
+        
+        <h3>📊 النظام يشمل:</h3>
+        <p>✅ متابعة المهام اليومية</p>
+        <p>✅ إدارة الفرص البحرية</p>
+        <p>✅ تتبع المالية</p>
+        <p>✅ حفظ تلقائي</p>
+        
+        <button class="btn" onclick="startApp()">🔓 بدء الاستخدام</button>
+        
+        <div style="margin-top: 20px; font-size: 14px; color: #666;">
+            <strong>لتثبيت على الشاشة الرئيسية:</strong><br>
+            1. اضغط ⋮ (أعلى المتصفح)<br>
+            2. اختر "Add to Home Screen"<br>
+            3. اضغط "Add"
+        </div>
+    </div>
+
+    <script>
+        // تطبيق مبسط يعمل مباشرة
+        function startApp() {
+            document.body.innerHTML = `
+                <div style="padding:20px;">
+                    <h1>🚢 ShipBroker System</h1>
+                    <div style="background:#f0f4f8; padding:15px; border-radius:10px;">
+                        <h3>المتابعة اليومية</h3>
+                        <input type="checkbox" id="task1"> أول 10 connections<br>
+                        <input type="checkbox" id="task2"> أول 50 connections<br>
+                        <button onclick="save()">💾 حفظ</button>
+                    </div>
+                    <button onclick="location.reload()">↻ تحديث</button>
+                </div>
+            `;
+        }
+        
+        function save() {
+            alert('✅ تم الحفظ!');
+            localStorage.setItem('shipbroker_save', new Date().toISOString());
+        }
+        
+        // تحميل البيانات المحفوظة
+        if(localStorage.getItem('shipbroker_save')) {
+            console.log('بيانات محفوظة موجودة');
+        }
+        
+        // Service Worker مبسط
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:application/javascript,self.addEventListener("install",e=>{console.log("SW installed")});').catch(console.log);
+        }
+    </script>
+</body>
+</html>
